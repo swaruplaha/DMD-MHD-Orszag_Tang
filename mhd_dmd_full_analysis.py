@@ -4,24 +4,6 @@ mhd_dmd_full_analysis.py
 Comprehensive, single-file Dynamic Mode Decomposition (DMD) analysis of the
 Orszag-Tang vortex in 2D incompressible MHD.
 
-This file unifies three previously separate scripts into one uniform pipeline,
-removing the duplicated scaffolding (imports, plotting style, colour palette,
-time-window definitions, and helper functions) that each script repeated. The
-core methodology, the DMD algorithm, and all mathematics are unchanged; the
-three formerly top-level script blocks are simply wrapped into functions that
-are orchestrated from a single ``main()``.
-
-Companion to:  mhd_orszag_tang.py  (DNS solver + snapshot generator)
-
-Scope
------
-This script deliberately uses ONLY standard DMD (pydmd.DMD). The aim is not
-to showcase DMD variants, but to extract physical interpretation from the
-flow: how many active degrees of freedom does the system have, how does its
-dominant spatial structure change across the dissipation cycle, and where
-does a compact modal description break down. Three physically motivated
-time windows are used throughout:
-
     Early       t in [0.00, 0.60]   before current-sheet onset
     Transition  t in [0.60, 1.40]   current-sheet formation, dissipation peak
     Late        t in [1.40, 2.50]   decaying turbulence
