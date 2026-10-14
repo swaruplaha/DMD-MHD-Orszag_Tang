@@ -729,13 +729,7 @@ def fig_reconstruction_quality(snap_t, snap_omz, snap_Jz, target_t=1.0):
 # ══════════════════════════════════════════════════════════════════
 # COUPLING ANALYSIS  –  shared per-stage DMD fit for figures A and B
 # ══════════════════════════════════════════════════════════════════
-#
-# For each window we fit standard DMD, take the leading (highest-amplitude)
-# mode, split the stacked mode vector into its ω_z and j_z blocks, and record:
-#   - the spatial Pearson correlation between the two blocks,
-#   - the leading amplitude |b| and the continuous-time frequency / decay rate,
-#   - the excitation of that mode projected onto every snapshot of the full
-#     trajectory (used to relate the mode to the global dissipation curve).
+
 
 def compute_stage_results(snap_t, snap_omz, snap_Jz):
     Ns     = int(round(snap_omz.shape[0] ** 0.5))
@@ -914,13 +908,7 @@ def fig_coupling_spatial(snap_t, snap_omz, snap_Jz, stage_results):
 # ══════════════════════════════════════════════════════════════════
 # FIGURE A  –  FLUID-MAGNETIC SPATIAL COUPLING
 # ══════════════════════════════════════════════════════════════════
-# The leading-mode field maps are already shown per stage in Figure F4
-# (fig_leading_modes_per_stage); to avoid duplicating them, this figure
-# shows ONLY the coupling evidence: for each stage, a pixel-by-pixel
-# scatter of the mode's J_z component against its ω_z component (with the
-# spatial Pearson correlation r), plus a 1-D transect inset through the
-# row of maximum |J_z|.
-# Layout: 1 row × 3 columns (one scatter panel per stage).
+
 
 def fig_coupling_spatial(snap_t, snap_omz, snap_Jz, stage_results):
     Ns = int(round(snap_omz.shape[0] ** 0.5))
@@ -1157,18 +1145,7 @@ def fig_coupling_amplitude(snap_t, ts, stage_results):
 # ══════════════════════════════════════════════════════════════════
 # PROOF OF COUPLING  –  LOO cross-prediction + principal angles
 # ══════════════════════════════════════════════════════════════════
-#
-# STEP 1 — Leave-one-out (LOO) cross-prediction for all three windows.
-#          Train the joint DMD on all-but-one snapshot, then — given ONLY the
-#          ω field at the held-out snapshot — predict the j field through the
-#          joint mode basis. Compare against:
-#            (2) a time-shuffled control (same data, but the temporal pairing
-#                between ω and j is destroyed), and
-#            (3) a null model (predict j as the mean training j field).
-#
-# STEP 2 — Principal angles between the ω-subspace (top half of the joint mode
-#          matrix) and the j-subspace (bottom half). Small angles indicate the
-#          two field-blocks span geometrically aligned subspaces.
+
 
 def compute_proof_of_coupling(snap_t, snap_omz, snap_Jz):
     Ns  = int(round(snap_omz.shape[0] ** 0.5))
